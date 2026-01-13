@@ -15,19 +15,17 @@ class RiverpodLoginScreen extends ConsumerWidget {
 
     ref.listen<AuthState>(authProvider, (_, next) {
       if (next.status == AuthStatus.success) {
-        Navigator.pushReplacement(
+        Navigator.push(
           context,
           MaterialPageRoute(
             builder: (_) => OverviewScreen(
               email: next.user?.email,
               onLogout: () {
                 ref.read(authProvider.notifier).logout();
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (_) => const StartScreen()),
-                  );
-                });
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const StartScreen()),
+                  (route) => false,
+                );
               },
             ),
           ),

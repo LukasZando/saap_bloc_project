@@ -55,11 +55,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> implements AuthStateProvider {
   }
 
   void _onLogoutRequested(LogoutRequested event, Emitter<AuthState> emit) {
-    emit(const AuthState());
-  }
-
-  @override
-  void logout() {
-    add(LogoutRequested());
+    emit(state.copyWith(status: AuthStatus.logout));
   }
 }

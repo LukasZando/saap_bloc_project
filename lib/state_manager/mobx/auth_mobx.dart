@@ -40,7 +40,6 @@ abstract class MobXStoreBase with Store implements AuthStateProvider {
     }
   }
 
-  @override
   @action
   void logout() {
     state = const AuthState();

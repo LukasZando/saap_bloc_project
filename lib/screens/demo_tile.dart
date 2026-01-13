@@ -7,6 +7,7 @@ class DemoTile extends StatelessWidget {
   final IconData icon;
 
   const DemoTile({
+    super.key,
     required this.title,
     required this.onTap,
     this.subtitle,
@@ -18,25 +19,18 @@ class DemoTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       elevation: 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         onTap: onTap,
         title: Text(
           title,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
-        subtitle:
-            subtitle != null
-                ? Text(
-                    subtitle!,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  )
-                : null,
+        subtitle: subtitle != null
+            ? Text(subtitle!, style: Theme.of(context).textTheme.bodySmall)
+            : null,
         trailing: Icon(
           icon,
           size: 18,

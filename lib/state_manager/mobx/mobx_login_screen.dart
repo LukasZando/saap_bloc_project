@@ -20,19 +20,17 @@ class MobxLoginScreen extends StatelessWidget {
 
         if (state.status == AuthStatus.success) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            Navigator.pushReplacement(
+            Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (_) => OverviewScreen(
                   email: state.user?.email,
                   onLogout: () {
                     store.logout();
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (_) => const StartScreen()),
-                      );
-                    });
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => const StartScreen()),
+                      (route) => false,
+                    );
                   },
                 ),
               ),

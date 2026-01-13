@@ -12,7 +12,12 @@ class OverviewScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Overview'),
         actions: [
-          IconButton(icon: const Icon(Icons.logout), onPressed: onLogout),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              onLogout();
+            },
+          ),
         ],
       ),
       body: Center(

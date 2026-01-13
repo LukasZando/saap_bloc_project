@@ -18,20 +18,21 @@ class BlocLoginScreen extends StatelessWidget {
         listener: (context, state) {
           if (state.status == AuthStatus.success) {
             final bloc = context.read<AuthBloc>();
-            Navigator.pushReplacement(
+            Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (newContext) => OverviewScreen(
-                  email: bloc.state.user?.email,
-                  onLogout: () {
-                    bloc.logout();
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      Navigator.pushReplacement(
-                        newContext,
+                builder: (newContext) => BlocProvider.value(
+                  value: bloc, // reuse existing bloc
+                  child: OverviewScreen(
+                    email: bloc.state.user?.email,
+                    onLogout: () {
+                      bloc.add(LogoutRequested());
+                      Navigator.of(context).pushAndRemoveUntil(
                         MaterialPageRoute(builder: (_) => const StartScreen()),
+                        (route) => false,
                       );
-                    });
-                  },
+                    },
+                  ),
                 ),
               ),
             );

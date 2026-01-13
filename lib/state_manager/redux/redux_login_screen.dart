@@ -19,19 +19,17 @@ class ReduxLoginScreen extends StatelessWidget {
 
       onDidChange: (previous, current) {
         if (current.status == AuthStatus.success) {
-          Navigator.pushReplacement(
+          Navigator.push(
             context,
             MaterialPageRoute(
               builder: (_) => OverviewScreen(
                 email: current.user?.email,
                 onLogout: () {
                   StoreProvider.of<AuthState>(context).dispatch(logoutThunk());
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (_) => const StartScreen()),
-                    );
-                  });
+                  Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (_) => const StartScreen()),
+                    (route) => false,
+                  );
                 },
               ),
             ),

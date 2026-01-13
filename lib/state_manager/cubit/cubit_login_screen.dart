@@ -16,19 +16,17 @@ class CubitLoginScreen extends StatelessWidget {
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.success) {
-            Navigator.pushReplacement(
+            Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (_) => OverviewScreen(
                   email: context.read<AuthCubit>().state.user?.email,
                   onLogout: () {
                     context.read<AuthCubit>().logout();
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (_) => const StartScreen()),
-                      );
-                    });
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => const StartScreen()),
+                      (route) => false,
+                    );
                   },
                 ),
               ),

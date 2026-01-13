@@ -27,7 +27,6 @@ class AuthCubit extends Cubit<AuthState> implements AuthStateProvider {
     }
   }
 
-  @override
   void logout() {
     emit(const AuthState());
   }

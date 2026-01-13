@@ -15,20 +15,17 @@ class ProviderLoginScreen extends StatelessWidget {
 
     if (auth.state.status == AuthStatus.success) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.pushReplacement(
+        Navigator.push(
           context,
           MaterialPageRoute(
             builder: (_) => OverviewScreen(
               email: auth.state.user?.email,
               onLogout: () {
                 auth.logout();
-
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (_) => const StartScreen()),
-                  );
-                });
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const StartScreen()),
+                  (route) => false,
+                );
               },
             ),
           ),

@@ -1,6 +1,6 @@
 import 'package:sap_bloc_compare/common/user.dart';
 
-enum AuthStatus { initial, loading, success, failure }
+enum AuthStatus { initial, loading, success, failure, logout }
 
 class AuthState {
   final AuthStatus status;

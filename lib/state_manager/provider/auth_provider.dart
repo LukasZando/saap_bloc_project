@@ -36,7 +36,6 @@ class AuthProvider extends ChangeNotifier implements AuthStateProvider {
     notifyListeners();
   }
 
-  @override
   void logout() {
     _state = const AuthState();
     notifyListeners();

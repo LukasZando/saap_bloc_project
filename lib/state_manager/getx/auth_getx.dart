@@ -35,7 +35,6 @@ class AuthController extends GetxController implements AuthStateProvider {
     }
   }
 
-  @override
   void logout() {
     _state.value = const AuthState();
   }

@@ -41,7 +41,6 @@ class AuthNotifier extends Notifier<AuthState> implements AuthStateProvider {
     }
   }
 
-  @override
   void logout() {
     state = const AuthState();
   }
